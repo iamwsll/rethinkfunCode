@@ -33,15 +33,19 @@ class NeuralNetwork(nn.Module):
     def __init__(self):
         super(NeuralNetwork,self).__init__()
         self.model = nn.Sequential(
-            nn.Linear(28*28,128),
+            nn.Linear(28*28,128,bias=False),
+            nn.BatchNorm1d(128),
             nn.ReLU(),
-            nn.Linear(128,128),
+            nn.Linear(128,128,bias=False),
+            nn.BatchNorm1d(128),
             nn.ReLU(),
-            nn.Linear(128,128),
+            nn.Linear(128,128,bias=False),
+            nn.BatchNorm1d(128),
             nn.ReLU(),
-            nn.Linear(128,64),
+            nn.Linear(128,64,bias=False),
+            nn.BatchNorm1d(64),
             nn.ReLU(),
-            nn.Linear(64,10),
+            nn.Linear(64,10,bias=False),
             nn.Softmax(dim=1)
         )
 
@@ -75,7 +79,7 @@ for epoch in range(num_epochs):
         for param in model.parameters():
             l2_norm += param.pow(2).sum()
         loss = criterion(outputs,labels) + l2_norm * 1e-4
-        
+
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
